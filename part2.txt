@@ -1,0 +1,16 @@
+Part 2 – Distributed Database Planning
+1. Horizontal fragmentation
+The Customers table can be horizontally fragmented based on branch location:
+Customers_Tunis
+Customers_Sousse
+Customers_Sfax
+Each branch stores only the customers that belong to that branch.
+2. Vertical fragmentation
+One column that can be vertically separated is customer email or login information (email, username, password) to improve security and performance.
+3. Data to replicate across all branches
+The data that should be replicated across all branches includes:
+Customer basic information
+Account balances
+This ensures customers can access their accounts from any branch and improves availability and reliability.
+4. Static or dynamic allocation for transaction history
+Dynamic allocation is better for transaction history because transaction data grows quickly and needs flexible storage distribution and load balancing across branches.
