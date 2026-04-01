@@ -1,0 +1,30 @@
+Part 1 – Transaction Management
+1. Concurrency issue
+When two users perform transfers at the same time involving the same account, the main concurrency problem that may occur is a Lost Update. This happens when two transactions read the same balance and update it independently, causing one update to overwrite the other.
+2. Locking mechanism
+To prevent this problem, we can use a locking mechanism:
+Shared Lock (S) for reading balances
+Exclusive Lock (X) for updating balances during transfers
+A transaction must obtain an exclusive lock before modifying an account balance.
+3. Locking method (Pessimistic or Optimistic)
+In this scenario, Pessimistic Locking is more appropriate because banking systems require high data accuracy and conflicts must be prevented before they occur. Therefore, transactions lock the data before performing updates.
+4. Order of operations and schedule safety
+Unsafe schedule example:
+Step	T1	T2
+1	Read A	
+2		Read A
+3	Update A	
+4		Update A
+5	Commit	Commit
+This schedule is not safe because it can cause a lost update.
+Safe schedule with locking:
+Step	T1	T2
+1	Lock A	
+2	Read A	
+3	Update A	
+4	Commit & Unlock	
+5		Lock A
+6		Read A
+7		Update A
+8		Commit
+This schedule is safe because transactions are executed in a controlled order.
